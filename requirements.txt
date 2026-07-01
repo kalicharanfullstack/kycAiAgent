@@ -1,0 +1,23 @@
+fastapi>=0.100.0
+uvicorn[standard]>=0.22.0
+pydantic>=2.6.0
+pillow>=10.0.0
+pytesseract>=0.3.10
+pdf2image>=1.16.0
+PyPDF2>=3.0.1
+aiofiles>=23.1.0
+python-multipart>=0.0.6
+email-validator>=1.4.0
+
+# Optional / integration packages (install if using real LangGraph / LangSmith SDKs)
+# Install a concrete SDK when using provider integration:
+# pip install langsmith-sdk
+# pip install langgraph-sdk
+# 
+# System dependency: poppler (required by pdf2image). On Windows, install and set POPPLER_PATH or add to PATH.
+# On Debian/Ubuntu, install `poppler-utils`.
+
+# Testing
+pytest>=7.0.0
+pytest-asyncio>=0.22.0
+httpx>=0.24.0

@@ -1,0 +1,14 @@
+version: '3.9'
+services:
+  kyc-agent:
+    build: .
+    ports:
+      - '8000:8000'
+    environment:
+      LLM_PROVIDER: '${LLM_PROVIDER:-}'
+      LANGGRAPH_API_KEY: '${LANGGRAPH_API_KEY:-}'
+      LANGSMITH_API_KEY: '${LANGSMITH_API_KEY:-}'
+      POPPLER_PATH: '${POPPLER_PATH:-}'
+    volumes:
+      - .:/app
+    command: uvicorn kyc_agent.main:app --host 0.0.0.0 --port 8000

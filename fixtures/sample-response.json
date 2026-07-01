@@ -1,0 +1,12 @@
+{
+  "applicant": {
+    "first_name": "Jane",
+    "last_name": "Doe",
+    "dob": null,
+    "email": null,
+    "id_number": null
+  },
+  "verified": true,
+  "confidence": 0.8,
+  "issues": []
+}

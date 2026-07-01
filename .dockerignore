@@ -1,0 +1,15 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+.git
+.gitignore
+pytest.ini
+.pytest_cache
+tests/
+.mypy_cache
+.DS_Store

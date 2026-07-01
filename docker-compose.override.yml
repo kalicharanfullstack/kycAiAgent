@@ -1,0 +1,10 @@
+version: '3.9'
+services:
+  kyc-agent:
+    command: uvicorn kyc_agent.main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - ./src:/app/src
+      - ./mcp:/app/mcp
+      - ./tests:/app/tests
+    environment:
+      - PYTHONPATH=/app/src

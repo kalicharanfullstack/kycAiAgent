@@ -1,0 +1,18 @@
+name: kyc-ai-agent
+version: 0.1.0
+description: KYC AI agent exposing an HTTP endpoint for document verification.
+protocol: http
+endpoint:
+  path: /kyc/verify
+  method: POST
+  content-type: multipart/form-data
+runtime:
+  type: python
+  command: uvicorn kyc_agent.main:app --host 0.0.0.0 --port 8000
+env:
+  LLM_PROVIDER: "${LLM_PROVIDER}"
+  LANGGRAPH_API_KEY: "${LANGGRAPH_API_KEY}"
+  LANGSMITH_API_KEY: "${LANGSMITH_API_KEY}"
+  POPPLER_PATH: "${POPPLER_PATH}"
+notes: |
+  This manifest is a simple MCP descriptor. Adapt fields to your MCP tooling requirements.
