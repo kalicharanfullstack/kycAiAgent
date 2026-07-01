@@ -10,10 +10,15 @@ dependencies = [
     "pillow>=10.0.0",
     "pytesseract>=0.3.10",
     "pdf2image>=1.16.0",
-    "PyPDF2>=3.1.0",
+    "PyPDF2>=3.0.1",
     "aiofiles>=23.1.0",
     "python-multipart>=0.0.6",
+    "email-validator>=1.4.0",
 ]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["kyc_agent*"]
 
 [build-system]
 requires = ["setuptools>=65.0.0","wheel"]

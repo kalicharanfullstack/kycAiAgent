@@ -1,0 +1,15 @@
+Metadata-Version: 2.4
+Name: kyc-ai-agent
+Version: 0.1.0
+Summary: KYC AI Agent using LangGraph / LangSmith, exposed via MCP
+Requires-Python: <4.0,>=3.14
+Requires-Dist: fastapi>=0.100.0
+Requires-Dist: uvicorn[standard]>=0.22.0
+Requires-Dist: pydantic>=2.6.0
+Requires-Dist: pillow>=10.0.0
+Requires-Dist: pytesseract>=0.3.10
+Requires-Dist: pdf2image>=1.16.0
+Requires-Dist: PyPDF2>=3.0.1
+Requires-Dist: aiofiles>=23.1.0
+Requires-Dist: python-multipart>=0.0.6
+Requires-Dist: email-validator>=1.4.0

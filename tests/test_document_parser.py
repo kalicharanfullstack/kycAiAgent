@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
+from kyc_agent.utils import document_parser as document_parser_module
 from kyc_agent.utils.document_parser import parse_document, get_poppler_path
 
 
@@ -65,3 +66,28 @@ def test_poppler_path_invalid(tmp_path, monkeypatch):
     monkeypatch.setenv("POPPLER_PATH", str(invalid))
     with pytest.raises(RuntimeError, match="POPPLER_PATH is set to"):
         get_poppler_path()
+
+
+def test_tesseract_path_from_environment(tmp_path, monkeypatch):
+    exe = tmp_path / "tesseract.exe"
+    exe.write_text("")
+    monkeypatch.setenv("TESSERACT_PATH", str(exe))
+
+    assert document_parser_module._get_tesseract_path() == str(exe)
+
+
+def test_ocr_uses_tesseract_executable_from_path(monkeypatch):
+    seen = {}
+
+    def fake_image_to_string(img):
+        seen["called"] = True
+        return "ocr text"
+
+    monkeypatch.setattr(document_parser_module.pytesseract, "image_to_string", fake_image_to_string)
+    monkeypatch.setattr(document_parser_module.pytesseract.pytesseract, "tesseract_cmd", "fake-tesseract")
+
+    img = Image.new("RGB", (10, 10), color="white")
+    text = document_parser_module._ocr_image(img)
+
+    assert text == "ocr text"
+    assert seen["called"] is True

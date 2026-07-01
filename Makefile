@@ -7,6 +7,7 @@ UVICORN=$(PYTHON) -m uvicorn
 install:
 	$(PIP) install --upgrade pip
 	$(PIP) install -r requirements.txt
+	$(PIP) install -e .
 
 test:
 	$(PYTHON) -m pytest -q

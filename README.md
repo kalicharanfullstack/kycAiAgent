@@ -14,12 +14,14 @@ Quick start
 python -m venv .venv
 source .venv/bin/activate  # or .venv\Scripts\activate on Windows
 pip install -r requirements.txt
+pip install -e .
 ```
 
 2. Run the app:
 
 ```bash
-uvicorn kyc_agent.main:app --reload --host 0.0.0.0 --port 8000
+# uvicorn kyc_agent.main:app --reload --host 0.0.0.0 --port 8000
+uvicorn kyc_agent.main:app --reload --host localhost --port 8000
 ```
 
 3. Example curl requests:
@@ -27,9 +29,14 @@ uvicorn kyc_agent.main:app --reload --host 0.0.0.0 --port 8000
 - Submit an image or PDF with applicant metadata:
 
 ```bash
+# curl -X POST "http://localhost:8000/kyc/verify" \
+#   -F "applicant_data={\"first_name\":\"Jane\",\"last_name\":\"Doe\"}" \
+#   -F "file=@/path/to/id.jpg"
+
 curl -X POST "http://localhost:8000/kyc/verify" \
   -F "applicant_data={\"first_name\":\"Jane\",\"last_name\":\"Doe\"}" \
-  -F "file=@/path/to/id.jpg"
+  -F "file=@/C://workspace/id.jpg"
+
 ```
 
 - Example response:
@@ -55,6 +62,8 @@ PowerShell example
 .\test-request.ps1 -FilePath .\fixtures\sample-id.jpg
 ```
 
+If Poppler was installed via winget or added to your PATH, new PowerShell terminals can resolve the PDF tools automatically for this script.
+
 Sample fixtures
 - `fixtures/sample-id.jpg`
 - `fixtures/sample-id.pdf`
@@ -76,6 +85,7 @@ Configuration
 
 Notes on OCR and PDFs
 - `pdf2image` requires the Poppler binaries for PDF rendering. On Windows, install Poppler and set `POPPLER_PATH` or add the Poppler `bin` folder to your PATH.
+- `pytesseract` requires the Tesseract OCR engine. Install Tesseract and add it to your PATH so the OCR executable can be found. On Windows, use the Tesseract installer and restart your shell; on macOS, install with `brew install tesseract`.
 
 MCP Deployment
 - The included `mcp/manifest.yaml` provides a minimal HTTP descriptor. Adapt the `runtime.command` and add environment variables required by your MCP platform.

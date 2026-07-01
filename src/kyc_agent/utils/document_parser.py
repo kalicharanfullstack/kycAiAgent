@@ -1,10 +1,12 @@
 import io
 import os
+import shutil
 from pathlib import Path
 from typing import Optional
 
 from PIL import Image
 import pytesseract
+from pytesseract import TesseractNotFoundError
 
 try:
     from pdf2image import convert_from_bytes
@@ -30,8 +32,47 @@ def _get_poppler_path() -> Optional[str]:
     )
 
 
+def _get_tesseract_path() -> Optional[str]:
+    configured = os.environ.get("TESSERACT_PATH")
+    if configured:
+        path = Path(configured).expanduser()
+        if path.is_file() and path.exists():
+            return str(path)
+        if path.is_dir():
+            candidate = path / "tesseract.exe"
+            if candidate.exists():
+                return str(candidate)
+
+    discovered = shutil.which("tesseract") or shutil.which("tesseract.exe")
+    if discovered:
+        return discovered
+
+    common_paths = [
+        Path(r"C:\Program Files\Tesseract-OCR\tesseract.exe"),
+        Path(r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe"),
+    ]
+    for candidate in common_paths:
+        if candidate.exists():
+            return str(candidate)
+    return None
+
+
+def _configure_tesseract() -> None:
+    tesseract_path = _get_tesseract_path()
+    if tesseract_path:
+        pytesseract.pytesseract.tesseract_cmd = tesseract_path
+
+
 def _ocr_image(img: Image.Image) -> str:
-    return pytesseract.image_to_string(img)
+    _configure_tesseract()
+    try:
+        return pytesseract.image_to_string(img)
+    except TesseractNotFoundError as exc:
+        raise RuntimeError(
+            "Tesseract OCR executable not found. Install Tesseract and ensure it is on your PATH."
+        ) from exc
+    except Exception as exc:
+        raise RuntimeError(f"OCR failed: {exc}") from exc
 
 
 def parse_document(file_bytes: bytes, filename: str) -> Document:
